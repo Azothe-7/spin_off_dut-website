@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Clinic Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <h1 class="app-title">Local Clinic Booking</h1>
+
+    <div id="loginForm" class="form">
+      <h2>Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email">
+      <input type="password" id="loginPassword" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p>Don’t have an account? <a href="#" onclick="showRegister()">Register here</a></p>
+    </div>
+
+    <div id="registerForm" class="form" style="display:none;">
+      <h2>Register</h2>
+      <input type="text" id="regName" placeholder="Full Name">
+      <input type="email" id="regEmail" placeholder="Email">
+      <input type="password" id="regPassword" placeholder="Password">
+      <select id="role">
+        <option value="patient">Patient</option>
+        <option value="doctor">Doctor</option>
+        <option value="admin">Admin</option>
+      </select>
+      <button onclick="register()">Register</button>
+      <p>Already have an account? <a href="#" onclick="showLogin()">Login here</a></p>
+    </div>
+
+    <div id="patientDashboard" style="display:none;">
+      <h2>Welcome, Patient</h2>
+      <button onclick="showSection('book')">Book Appointment</button>
+      <button onclick="showSection('view')">View Appointments</button>
+      <button onclick="showSection('cancel')">Cancel Appointment</button>
+      <button onclick="logout()">Logout</button>
+      <div id="patientSection"></div>
+    </div>
+
+    <div id="doctorDashboard" style="display:none;">
+      <h2>Welcome, Doctor</h2>
+      <button onclick="showDoctorAppointments()">View Appointments</button>
+      <button onclick="logout()">Logout</button>
+      <div id="doctorSection"></div>
+    </div>
+
+    <div id="adminDashboard" style="display:none;">
+      <h2>Welcome, Admin</h2>
+      <button onclick="manageUsers()">Manage Users</button>
+      <button onclick="viewReports()">View Reports</button>
+      <button onclick="logout()">Logout</button>
+      <div id="adminSection"></div>
+    </div>
+  </div>
+
+<div id="patientDashboard" style="display:none;">
+  <p id="patientGreeting"></p>
+  <h2>Patient Dashboard</h2>
+  <button onclick="showSection('book')">Book Appointment</button>
+  <button onclick="showSection('view')">View Appointments</button>
+  <button onclick="showSection('cancel')">Cancel Appointment</button>
+  <div id="patientSection"></div>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div id="doctorDashboard" style="display:none;">
+  <p id="doctorGreeting"></p>
+  <h2>Doctor Dashboard</h2>
+  <button onclick="showDoctorAppointments()">View Appointments</button>
+  <div id="doctorSection"></div>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div id="adminDashboard" style="display:none;">
+  <p id="adminGreeting"></p>
+  <h2>Admin Dashboard</h2>
+  <button onclick="manageUsers()">Manage Users</button>
+  <button onclick="viewReports()">View Reports</button>
+  <div id="adminSection"></div>
+  <button onclick="logout()">Logout</button>
+</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
